@@ -1,0 +1,25 @@
+name: Workflow lint
+
+on:
+  push:
+    branches:
+      - main
+  pull_request:
+
+permissions:
+  contents: read
+
+jobs:
+  actionlint:
+    runs-on: ubuntu-24.04
+    steps:
+      - name: Set up Homebrew
+        id: homebrew
+        uses: Homebrew/actions/setup-homebrew@main
+
+      - name: Install workflow lint tools
+        run: brew install actionlint
+
+      - name: Lint GitHub Actions workflows
+        working-directory: ${{ steps.homebrew.outputs.repository-path }}
+        run: actionlint -shellcheck shellcheck
