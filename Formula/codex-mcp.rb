@@ -3,10 +3,9 @@ require "json"
 class CodexMcp < Formula
   desc "Expose the Codex Managed Daemon as MCP tools"
   homepage "https://github.com/Wybxc/codex-control-mcp"
-  url "https://github.com/Wybxc/codex-control-mcp/archive/4ac568683eff73acdc05e1a4beae5f5d13fcab41.tar.gz"
-  version "0.1.0.0"
-  sha256 "e0da4d7cd02aa4c9b922c48464b23b029c01f106792feca4852d4763f4661c45"
-  revision 1
+  url "https://github.com/Wybxc/codex-control-mcp/archive/6ea216049c6415ae5d42b4a7a7542905d1024eb8.tar.gz"
+  version "0.2.0.0"
+  sha256 "3e7d29c250016f29fd380953f5602bd61eafc49848ce11e4a27b37f181320658"
 
   depends_on "cabal-install" => :build
   depends_on "ghc" => :build
@@ -37,6 +36,7 @@ class CodexMcp < Formula
     # Homebrew blocks network access here. Cabal's --offline can reject cached repository tarballs.
     system "cabal", "v2-build", *cabal_target_args, *std_cabal_v2_args(installdir: false)
     bin.install Utils.safe_popen_read("cabal", "list-bin", *cabal_target_args).strip
+    system "strip", bin/"codex-mcp" if OS.mac?
   end
 
   def caveats
@@ -66,6 +66,8 @@ class CodexMcp < Formula
       },
     }
     response = pipe_output("#{bin}/codex-mcp serve stdio --codex /dev/null/codex", "#{initialize.to_json}\n", 0)
-    assert_match "codex_help", JSON.parse(response).fetch("result").fetch("instructions")
+    instructions = JSON.parse(response).fetch("result").fetch("instructions")
+    assert_match "codex_help", instructions
+    assert_match "codex_turn_wait", instructions
   end
 end
