@@ -3,15 +3,14 @@ require "json"
 class CodexMcp < Formula
   desc "Expose the Codex Managed Daemon as MCP tools"
   homepage "https://github.com/Wybxc/codex-control-mcp"
-  url "https://github.com/Wybxc/codex-control-mcp/archive/b75b88a5f4d8ac2ef5ce250b95cdb7f2d2acb6be.tar.gz"
-  version "0.2.0.2"
-  sha256 "d0e2bf40284bb59be194cab7bf058cf479afdab8013bc97157cd0836df7402d7"
+  url "https://github.com/Wybxc/codex-control-mcp/archive/d7b44c0b3795e629276606843291d8d8c7f14c5b.tar.gz"
+  version "0.3.0.0"
+  sha256 "873a4714757ef581fea390224dd39ba8f0fb31142d285fb58b7db056f77f2aa9"
 
   depends_on "cabal-install" => :build
   depends_on "ghc" => :build
   depends_on "gmp"
 
-  uses_from_macos "git" => :build
   uses_from_macos "libffi"
   uses_from_macos "zlib"
 
@@ -25,11 +24,6 @@ class CodexMcp < Formula
     system "cabal", "v2-update"
     system "cabal", "v2-build", "--only-download", *cabal_target_args, *std_cabal_v2_args(installdir: false)
 
-    # Cabal otherwise tries to update this Git repository again during install.
-    sdk_archives = Dir["dist-newstyle/src/*-mcp-server-*.tar.gz"]
-    odie "Expected one Cabal source archive for mcp-server" unless sdk_archives.one?
-    cp sdk_archives.first, "mcp-server.tar.gz"
-    (buildpath/"cabal.project").write("packages: . mcp-server.tar.gz\n")
   end
 
   def install
@@ -69,5 +63,12 @@ class CodexMcp < Formula
     instructions = JSON.parse(response).fetch("result").fetch("instructions")
     assert_match "codex_help", instructions
     assert_match "codex_turn_wait", instructions
+
+    event_state = testpath/"events"
+    event_state.mkpath
+    event_state.chmod(0700)
+    event_command = "#{bin}/codex-mcp serve stdio --codex /dev/null/codex --private-events-state #{event_state}"
+    event_response = JSON.parse(pipe_output(event_command, "#{initialize.to_json}\n", 0))
+    assert_equal({}, event_response.dig("result", "capabilities", "events"))
   end
 end
