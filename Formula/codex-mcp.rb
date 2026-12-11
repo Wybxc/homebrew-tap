@@ -3,9 +3,9 @@ require "json"
 class CodexMcp < Formula
   desc "Expose the Codex Managed Daemon as MCP tools"
   homepage "https://github.com/Wybxc/codex-control-mcp"
-  url "https://github.com/Wybxc/codex-control-mcp/archive/06bad017bdcc380b456a03d693075b81a2415999.tar.gz"
-  version "0.3.0.1"
-  sha256 "d32ddb4d9a60a8fd93566856f0c57d0eff9a4b2a89114e1d9b53be750e954ec0"
+  url "https://github.com/Wybxc/codex-control-mcp/archive/4cb4d63ee6c65831d6e359cb9f910d463cbb04da.tar.gz"
+  version "0.3.0.2"
+  sha256 "c65772236ac55ee0db656958c8be1e2894c36cfc0eeeea0fa6b00a132abd8e81"
 
   depends_on "cabal-install" => :build
   depends_on "ghc" => :build
