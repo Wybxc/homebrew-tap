@@ -26,6 +26,17 @@ The cask installs the nightly build for Apple silicon Macs. Run
 
 If Homebrew prompts you to trust the tap, run `brew trust --tap wybxc/tap`.
 
+## How do I install IrodoriKit?
+
+```sh
+brew install wybxc/tap/irodorikit
+```
+
+On Apple Silicon Macs running macOS 15 or later, this installs `irodori`,
+`irodori-mcp` and their shared MLX Metal resources. Follow the
+[local model setup](https://github.com/Wybxc/IrodoriKit/blob/main/Docs/GettingStarted.md#prepare-the-default-assets)
+before generating speech. The formula uses the ad hoc signed release archive.
+
 ## Documentation
 
 `brew help`, `man brew` or check [Homebrew's documentation](https://docs.brew.sh).
