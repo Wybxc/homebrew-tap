@@ -3,8 +3,8 @@ require "json"
 class Irodorikit < Formula
   desc "Native Japanese speech synthesis for Apple Silicon"
   homepage "https://github.com/Wybxc/IrodoriKit"
-  url "https://github.com/Wybxc/IrodoriKit/releases/download/v0.2.0/IrodoriKit-0.2.0-macos-arm64.tar.gz"
-  sha256 "27591a0873e520783eec10e8aa561495609852333664d7000352c94106c9db17"
+  url "https://github.com/Wybxc/IrodoriKit/releases/download/v0.3.0/IrodoriKit-0.3.0-macos-arm64.tar.gz"
+  sha256 "5c6633c00f67e7cbec0aae8c2fd0fa84d65a51c92b5e4d3916703ba14706cb60"
   license all_of: ["MIT", "Apache-2.0"]
 
   depends_on arch: :arm64
