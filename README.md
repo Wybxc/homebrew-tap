@@ -33,9 +33,11 @@ brew install wybxc/tap/irodorikit
 ```
 
 On Apple Silicon Macs running macOS 15 or later, this installs `irodori`,
-`irodori-mcp` and their shared MLX Metal resources. Follow the
-[local model setup](https://github.com/Wybxc/IrodoriKit/blob/main/Docs/GettingStarted.md#prepare-the-default-assets)
-before generating speech. The formula uses the ad hoc signed release archive.
+`irodori-mcp` and their shared MLX Metal resources. The formula uses the ad hoc signed release archive.
+
+[Prepare or reuse local models](https://github.com/Wybxc/IrodoriKit/blob/main/Docs/Models/Setup.md),
+then [generate a WAV](https://github.com/Wybxc/IrodoriKit/blob/main/Docs/CLI/GettingStarted.md#speak-and-listen)
+or [connect an MCP client](https://github.com/Wybxc/IrodoriKit/blob/main/Docs/MCP/GettingStarted.md#configure-your-client).
 
 ## Documentation
 
