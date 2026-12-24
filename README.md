@@ -33,7 +33,7 @@ brew install wybxc/tap/irodorikit
 ```
 
 On Apple Silicon Macs running macOS 15 or later, this installs `irodori`,
-`irodori-mcp` and their shared MLX Metal resources. The formula uses the ad hoc signed release archive.
+`irodori-mcp` and their shared MLX Metal resources. Starting with 0.6, the formula also installs the [48 kHz decoder](https://huggingface.co/wybxc/IrodoriKit-DACVAE-CoreML) inside the keg. Supply your own TTS checkpoint and tokenizer. The formula uses the ad hoc signed release archive.
 
 [Prepare or reuse local models](https://github.com/Wybxc/IrodoriKit/blob/main/Docs/Models/Setup.md),
 then [generate a WAV](https://github.com/Wybxc/IrodoriKit/blob/main/Docs/CLI/GettingStarted.md#speak-and-listen)
